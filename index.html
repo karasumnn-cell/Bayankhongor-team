@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAREER.MN | 9-р ангийн сурагчдын нэгдсэн платформ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #6366f1; --primary-dark: #4338ca; --accent: #facc15; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; scroll-behavior: smooth; }
+        
+        /* Шилэн эффект */
+        .glass-header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(99, 102, 241, 0.1); }
+        
+        /* Hero Section Сайжруулалт */
+        .hero-bg { 
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('https://i.ibb.co/pBb8RKct/image.jpg'); 
+            background-size: cover; background-position: center; 
+            height: 75vh; min-height: 550px; display: flex; align-items: center; 
+            border-radius: 50px; box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+            position: relative; overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        /* Hero текстийн дэвсгэрийг арилгаж, зөвхөн текстийг тодруулав */
+        .hero-content-wrapper {
+            max-width: 700px; margin-left: 5rem; z-index: 10;
+        }
+
+        /* Товчлуурын эффектүүд */
+        .nav-link { 
+            position: relative; transition: all 0.3s; padding: 10px 16px; border-radius: 14px;
+        }
+        .nav-link:hover { background: rgba(99, 102, 241, 0.1); color: #6366f1; transform: translateY(-1px); }
+        
+        /* Сайжруулсан картууд */
+        .card-light { 
+            background: white; border: 1px solid rgba(99, 102, 241, 0.1); 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .card-light:hover { 
+            transform: translateY(-12px) scale(1.02); 
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+            border-color: #6366f1;
+        }
+
+        .btn-main { 
+            background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); 
+            color: white; transition: 0.3s; cursor: pointer; border: none;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.5); }
+
+        /* Тест болон Функцүүдийн дизайн */
+        .option-btn {
+            width: 100%; padding: 1.5rem; background: white; border: 2px solid #f1f5f9; border-radius: 1.5rem;
+            text-align: left; font-weight: 700; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .option-btn:hover { border-color: #6366f1; background: #f5f3ff; padding-left: 2rem; color: #4338ca; }
+
+        .page { display: none; animation: fadeIn 0.5s ease-out; }
+        .page-active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        #chatbot-window { transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); transform: translateY(120%); visibility: hidden; }
+        #chatbot-window.open { transform: translateY(0); visibility: visible; }
+        
+        /* Шүүлтүүрийн хэсэг */
+        .search-input {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .search-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="glass-header sticky top-0 z-[100] px-6 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-5 cursor-pointer" onclick="nav('home')">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-indigo-100 active:scale-95 transition-all duration-300">
+                    <img src="https://i.ibb.co/9ktL00cx/image.jpg" class="w-14 h-14 object-contain rounded-xl">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black text-indigo-900 uppercase tracking-tighter leading-none">Career<span class="text-indigo-500">.mn</span></h1>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-indigo-400 font-extrabold block mt-1">Ирээдүйн хөтөч</span>
+                </div>
+            </div>
+            <nav class="hidden xl:flex items-center space-x-2 text-[11px] font-black uppercase tracking-widest text-slate-500">
+                <button onclick="nav('home')" class="nav-link">Нүүр</button>
+                <button onclick="nav('careers')" class="nav-link">Мэргэжил</button>
+                <button onclick="nav('colleges')" class="nav-link">Сургууль</button>
+                <button onclick="nav('links')" class="nav-link">Линк</button>
+                <button onclick="nav('psychology')" class="nav-link">Зөвлөгөө</button>
+                <button onclick="openTest()" class="btn-main px-8 py-3.5 rounded-xl ml-6 text-xs shadow-indigo-200">Тест өгөх</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto mt-4 px-6 pb-20">
+        <section id="home" class="page page-active">
+            <div class="hero-bg mb-16">
+                <div class="hero-content-wrapper">
+                    <div class="inline-flex items-center bg-yellow-400 text-indigo-950 px-5 py-2 rounded-full mb-8 shadow-xl">
+                        <span class="w-2.5 h-2.5 bg-indigo-600 rounded-full animate-pulse mr-3"></span>
+                        <span class="font-black text-[10px] uppercase tracking-[0.15em]">Баянхонгор 2026 нэгдсэн платформ</span>
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] mb-8 italic uppercase drop-shadow-2xl">
+                        Маргаашийг <br><span class="text-yellow-400 not-italic">Өнөөдөр</span> Сонго.
+                    </h2>
+                    <p class="text-white/95 text-xl mb-10 font-medium leading-relaxed max-w-lg drop-shadow-md">
+                        9-р анги төгсөж буй сурагчдад зориулсан мэргэжил сонголтын ухаалаг систем.
+                    </p>
+                    <div class="flex flex-wrap gap-5">
+                        <button onclick="nav('careers')" class="btn-main px-10 py-5 rounded-2xl font-black uppercase text-sm">Мэргэжил харах</button>
+                        <button onclick="openTest()" class="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-5 rounded-2xl font-black uppercase text-sm hover:bg-white hover:text-indigo-900 transition-all duration-300">Тест эхлэх</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-black text-indigo-950 uppercase italic mb-10 flex items-center">
+                <span class="w-12 h-1.5 bg-indigo-600 mr-5 rounded-full shadow-lg"></span> Шинэ мэдээлэл
+            </h3>
+            <div id="posts-container" class="grid md:grid-cols-3 gap-10"></div>
+        </section>
+
+        <section id="careers" class="page">
+            <div class="bg-indigo-900/5 p-10 rounded-[3rem] mb-12 flex flex-col md:flex-row gap-8 border border-indigo-100">
+                <div class="flex-1 relative">
+                    <span class="absolute left-5 top-1/2 -translate-y-1/2 opacity-40">🔍</span>
+                    <input type="text" id="subjectSearch" oninput="filterCareers()" placeholder="Хичээлээр хайх (Физик...)" class="search-input w-full pl-14 p-5 rounded-2xl outline-none font-bold text-indigo-900">
+                </div>
+                <div class="flex-1 relative">
+                    <span class="absolute left-5 top-1/2 -translate-y-1/2 opacity-40">💼</span>
+                    <input type="text" id="careerSearch" oninput="filterCareers()" placeholder="Мэргэжлээр хайх (Инженер...)" class="search-input w-full pl-14 p-5 rounded-2xl outline-none font-bold text-indigo-900">
+                </div>
+            </div>
+            <div id="careers-container" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+        </section>
+
+        <section id="colleges" class="page">
+            <div id="colleges-container" class="grid md:grid-cols-3 gap-8"></div>
+        </section>
+
+        <section id="links" class="page">
+            <div id="links-container" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </section>
+
+        <section id="psychology" class="page max-w-4xl mx-auto">
+            <div id="psychology-container" class="space-y-8"></div>
+        </section>
+    </main>
+
+    <button onclick="toggleChat()" class="fixed bottom-8 right-8 w-20 h-20 btn-main rounded-3xl shadow-2xl flex items-center justify-center text-3xl z-[150] active:scale-90 hover:rotate-12 transition-all duration-300">
+        <span id="chat-icon">💬</span>
+    </button>
+
+    <div id="chatbot-window" class="fixed bottom-32 right-8 w-[400px] h-[550px] bg-white rounded-[3rem] shadow-[0_30px_100px_rgba(0,0,0,0.2)] border border-indigo-50 flex flex-col overflow-hidden z-[150]">
+        <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-8 text-white">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md">🤖</div>
+                <div>
+                    <h3 class="font-black uppercase italic text-base tracking-tight">Career AI</h3>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <p class="text-[10px] opacity-80 uppercase font-bold tracking-widest">Онлайн байна</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-5 text-sm font-bold text-slate-600 bg-slate-50/50">
+            <div class="bg-white p-5 rounded-3xl rounded-tl-none border border-slate-100 shadow-sm max-w-[85%]">Сайн байна уу? 👋 Ирээдүйн мэргэжил, сургуулийн талаар асуух зүйл байна уу?</div>
+        </div>
+        <div class="p-6 border-t flex gap-3 bg-white">
+            <input type="text" id="chat-input" placeholder="Асуултаа бичээрэй..." class="flex-1 bg-slate-50 border-2 border-transparent focus:border-indigo-100 p-4 rounded-2xl outline-none text-sm font-bold transition-all">
+            <button onclick="sendMessage()" class="bg-indigo-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center font-black shadow-lg shadow-indigo-200 active:scale-90 hover:bg-indigo-700 transition">🚀</button>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[200] hidden items-center justify-center p-6">
+        <div class="bg-white w-full max-w-2xl rounded-[3.5rem] shadow-[0_50px_100px_rgba(0,0,0,0.4)] overflow-hidden relative border border-white/20">
+            <button onclick="closeModal()" class="absolute top-8 right-8 w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center font-bold hover:bg-red-500 hover:text-white transition-all active:scale-90 z-10">✕</button>
+            <div id="modalContent" class="p-12 max-h-[85vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://api.sheetbest.com/sheets/efc02d73-8ae0-4f15-a161-600fe48382a2";
+        let allCareers = [], tests = [];
+
+        async function init() {
+            try {
+                const get = tab => fetch(`${API_URL}/tabs/${tab}`).then(r => r.json());
+                const [c, col, t, p, l, psych] = await Promise.all([
+                    get('Careers'), get('Colleges'), get('Tests'), 
+                    get('Posts'), get('links'), get('Psychology')
+                ]);
+                
+                allCareers = c; tests = t;
+                renderPosts(p);
+                renderCareers(c);
+                renderColleges(col);
+                renderLinks(l);
+                renderPsychology(psych);
+            } catch (e) { console.error("Data error", e); }
+        }
+
+        function renderPosts(data) {
+            document.getElementById('posts-container').innerHTML = data.reverse().slice(0, 6).map(i => `
+                <div class="card-light rounded-[3rem] overflow-hidden flex flex-col h-full">
+                    <div class="relative overflow-hidden group">
+                        <img src="${i['Зураг'] || 'https://images.unsplash.com/photo-1454165833744-96e698836bd4?w=500'}" class="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                             <span class="text-white font-bold text-xs uppercase tracking-widest">Дэлгэрэнгүй үзэх</span>
+                        </div>
+                    </div>
+                    <div class="p-10">
+                        <h4 class="font-black text-xl mb-4 text-indigo-950 leading-tight">${i['Гарчиг']}</h4>
+                        <p class="text-slate-500 text-sm font-bold line-clamp-3 mb-6 leading-relaxed">${i['Агуулга']}</p>
+                        <button class="text-indigo-600 font-black text-xs uppercase tracking-[0.2em] hover:translate-x-3 transition-all inline-flex items-center gap-2">
+                            Унших <span class="text-lg">→</span>
+                        </button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderCareers(data) {
+            document.getElementById('careers-container').innerHTML = data.map((i, idx) => `
+                <div class="card-light p-8 rounded-[2.5rem] group flex flex-col justify-between">
+                    <div>
+                        <span class="bg-indigo-50 text-indigo-600 px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider">${i['Хичээлүүд'] || 'Ерөнхий'}</span>
+                        <h3 class="font-black text-indigo-950 text-lg my-6 uppercase italic leading-tight group-hover:text-indigo-600 transition-colors">${i['Мэргэжил']}</h3>
+                    </div>
+                    <button onclick="showDetails(${idx})" class="w-full py-4 bg-slate-50 text-slate-400 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] group-hover:bg-indigo-600 group-hover:text-white group-hover:shadow-lg transition-all active:scale-95">Дэлгэрэнгүй</button>
+                </div>`).join('');
+        }
+
+        function showDetails(idx) {
+            const i = allCareers[idx];
+            document.getElementById('modalContent').innerHTML = `
+                <div class="space-y-8">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-1 bg-indigo-600 rounded-full"></span>
+                        <span class="text-indigo-600 font-black text-xs uppercase tracking-[0.2em]">${i['Хичээлүүд']}</span>
+                    </div>
+                    <h2 class="text-5xl font-black text-indigo-950 italic uppercase leading-none">${i['Мэргэжил']}</h2>
+                    <div class="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
+                        <p class="text-slate-600 font-bold leading-relaxed text-xl">${i['Тайлбар'] || 'Энэ мэргэжлийн дэлгэрэнгүй мэдээлэл бэлтгэгдэж байна.'}</p>
+                    </div>
+                    <button onclick="closeModal()" class="btn-main w-full py-5 rounded-2xl font-black uppercase tracking-widest text-sm">Ойлголоо</button>
+                </div>`;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('modalOverlay').classList.add('flex');
+        }
+
+        function renderColleges(data) {
+            document.getElementById('colleges-container').innerHTML = data.map(i => `
+                <div class="card-light p-10 rounded-[3rem] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-bl-[4rem] -z-10 opacity-50"></div>
+                    <span class="text-indigo-400 font-black text-[10px] uppercase tracking-[0.2em] mb-4 block">${i['Сургууль']}</span>
+                    <div class="font-black text-indigo-950 text-2xl uppercase italic leading-tight">${i['Мэргэжил']}</div>
+                </div>`).join('');
+        }
+
+        function renderLinks(data) {
+            document.getElementById('links-container').innerHTML = data.map(i => `
+                <a href="${i['Холбоос']}" target="_blank" class="card-light p-8 rounded-3xl text-center font-black text-[11px] uppercase text-indigo-950 flex flex-col items-center gap-4 hover:bg-indigo-600 hover:text-white transition-all active:scale-95">
+                    <span class="text-3xl">🔗</span>
+                    ${i['Нэр']}
+                </a>`).join('');
+        }
+
+        function renderPsychology(data) {
+            document.getElementById('psychology-container').innerHTML = data.map(i => `
+                <div class="card-light p-10 rounded-[3rem] border-l-[12px] border-indigo-600">
+                    <h4 class="font-black text-2xl text-indigo-950 mb-6 leading-tight">${i['Асуулт']}</h4>
+                    <div class="text-slate-600 font-bold text-lg leading-relaxed bg-indigo-50/50 p-6 rounded-2xl italic">" ${i['Зөвлөмж']} "</div>
+                </div>`).join('');
+        }
+
+        function nav(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('page-active'));
+            document.getElementById(id).classList.add('page-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTest() {
+            const subs = [...new Set(tests.map(t => t['Хичээл']))].filter(Boolean);
+            document.getElementById('modalContent').innerHTML = `
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-black text-indigo-950 mb-4 uppercase italic">Шалгалт сонгох</h2>
+                    <p class="text-slate-500 font-bold text-base">Мэдлэгээ сорих хичээлээ сонгоно уу. Тест бүр 25 асуулттай.</p>
+                </div>
+                <div class="grid gap-4">${subs.map(s => `
+                    <button onclick="startTest('${s}')" class="option-btn group">
+                        <span class="uppercase italic tracking-wider">${s}</span>
+                        <span class="bg-indigo-50 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all">→</span>
+                    </button>`).join('')}
+                </div>`;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('modalOverlay').classList.add('flex');
+        }
+
+        let currentQ = [], score = 0, qIdx = 0;
+        function startTest(sub) {
+            currentQ = tests.filter(t => t['Хичээл'] === sub && t['Асуулт']).sort(() => 0.5 - Math.random()).slice(0, 25);
+            score = 0; qIdx = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (qIdx >= currentQ.length) return renderResult();
+            const q = currentQ[qIdx];
+            document.getElementById('modalContent').innerHTML = `
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <span class="text-indigo-600 font-black text-xs uppercase tracking-[0.3em] block mb-2">Асуулт ${qIdx + 1} / ${currentQ.length}</span>
+                        <h3 class="text-2xl font-black text-indigo-950 leading-tight">${q['Асуулт']}</h3>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full mb-10 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-400 to-indigo-600 h-full transition-all duration-700 shadow-sm" style="width: ${(qIdx/currentQ.length)*100}%"></div>
+                </div>
+                <div class="grid gap-4">
+                    ${[q['Хувилбар1'], q['Хувилбар2'], q['Хувилбар3'], q['Хувилбар4']].filter(Boolean).map(o => 
+                        `<button onclick="checkAnswer('${o}')" class="option-btn">${o}</button>`
+                    ).join('')}
+                </div>`;
+        }
+
+        function checkAnswer(ans) {
+            if (ans.trim() === currentQ[qIdx]['Зөв'].trim()) score++;
+            qIdx++; 
+            renderQuestion();
+        }
+
+        function renderResult() {
+            const p = Math.round((score/currentQ.length)*100);
+            let feedback = "", color = "";
+            if (p >= 90) { feedback = "Гайхалтай! Та энэ чиглэлээр маш сайн суурьтай байна. Мэргэжлээ итгэлтэй сонгоорой."; color = "text-green-500"; }
+            else if (p >= 70) { feedback = "Сайн байна. Гэхдээ илүү өндөр оноо авах боломж бий. Дахин нэг гүнзгийрүүлэн судлаарай."; color = "text-indigo-600"; }
+            else { feedback = "Энэ хичээл дээр анхаарах шаардлагатай. Суурь ойлголтоо сайжруулахыг зөвлөж байна."; color = "text-orange-500"; }
+
+            document.getElementById('modalContent').innerHTML = `
+                <div class="text-center py-6">
+                    <div class="w-32 h-32 bg-indigo-50 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 shadow-inner">
+                        <span class="text-4xl font-black ${color}">${p}%</span>
+                    </div>
+                    <h2 class="text-4xl font-black text-indigo-950 mb-4 uppercase italic">Тест дууслаа</h2>
+                    <p class="text-slate-500 font-bold mb-8 italic">Нийт ${currentQ.length} асуултаас ${score} зөв хариуллаа.</p>
+                    <div class="bg-indigo-50/50 p-8 rounded-[2.5rem] border-2 border-dashed border-indigo-100 mb-10">
+                        <p class="text-indigo-900 font-bold text-lg leading-relaxed">${feedback}</p>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <button onclick="openTest()" class="btn-main px-10 py-5 rounded-2xl font-black uppercase text-sm">Өөр хичээл сонгох</button>
+                        <button onclick="closeModal()" class="text-slate-400 font-black uppercase text-xs tracking-widest mt-4 hover:text-indigo-600 transition">Хаах</button>
+                    </div>
+                </div>`;
+        }
+
+        function toggleChat() { document.getElementById('chatbot-window').classList.toggle('open'); }
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim(); if(!msg) return;
+            const box = document.getElementById('chat-messages');
+            box.innerHTML += `<div class="bg-indigo-600 text-white p-5 rounded-[2rem] rounded-tr-none ml-auto text-right font-black shadow-lg shadow-indigo-100 max-w-[85%]">${msg}</div>`;
+            input.value = ""; box.scrollTop = box.scrollHeight;
+            setTimeout(() => {
+                box.innerHTML += `<div class="bg-white border border-slate-100 p-5 rounded-[2rem] rounded-tl-none mr-auto italic font-bold shadow-sm animate-pulse">Хариу бичиж байна...</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+
+        function closeModal() { 
+            document.getElementById('modalOverlay').classList.add('hidden'); 
+            document.getElementById('modalOverlay').classList.remove('flex');
+        }
+
+        function filterCareers() {
+            const s = document.getElementById('subjectSearch').value.toLowerCase();
+            const c = document.getElementById('careerSearch').value.toLowerCase();
+            renderCareers(allCareers.filter(i => 
+                (i['Хичээлүүд']||"").toLowerCase().includes(s) && 
+                ((i['Мэргэжил']||i['Мэжил']||"").toLowerCase().includes(c))
+            ));
+        }
+
+        init();
+    </script>
+</body>
+</html>
